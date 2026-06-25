@@ -1,0 +1,44 @@
+# ── Hero CLI Agent — Config Minimal ──────────────────────────────
+# Hanya untuk CLI, tanpa gateway/platform (Telegram/Discord/dll)
+
+model:
+  provider: anthropic
+  base_url: https://api.openmodel.ai
+  model: deepseek-v4-flash
+
+agent:
+  max_turns: 90
+  api_max_retries: 60
+  tool_use_enforcement: auto
+
+terminal:
+  backend: local
+  timeout: 180
+  persistent_shell: true
+
+toolsets:
+  - hermes-cli
+
+display:
+  interface: cli
+  streaming: false
+  show_cost: true
+  language: en
+  skin: default
+  platforms: {}
+
+security:
+  tirith_enabled: true
+  tirith_timeout: 5
+  tirith_fail_open: true
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_mode: 'on'
+
+gateway: {}
+telegram: {}
+discord: {}
+slack: {}
+whatsapp: {}
